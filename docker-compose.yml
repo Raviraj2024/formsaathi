@@ -1,0 +1,74 @@
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: production
+    ports:
+      - "8000:8000"
+    environment:
+      DATA_DIR: /data
+      DATABASE_PATH: /data/formsaathi.db
+      UPLOAD_DIR: /uploads
+      AUDIO_CACHE_DIR: /audio_cache
+      TTS_URL: http://tts:8001
+      LLM_BASE_URL: ${LLM_BASE_URL:-}
+      LLM_API_KEY: ${LLM_API_KEY:-}
+      LLM_MODEL: ${LLM_MODEL:-}
+      EMPLOYEE_USERNAME: ${EMPLOYEE_USERNAME:-}
+      EMPLOYEE_PASSWORD: ${EMPLOYEE_PASSWORD:-}
+      APP_SECRET: ${APP_SECRET:-}
+      DEMO_MODE: ${DEMO_MODE:-true}
+      TTS_VOICE: ${TTS_VOICE:-Vaidehi}
+      TTS_LANG_DEFAULT: ${TTS_LANG_DEFAULT:-hi}
+    volumes:
+      - app_data:/data
+      - uploads:/uploads
+      - audio_cache:/audio_cache
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=3)"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+  tts:
+    build:
+      context: .
+      dockerfile: tts_service/Dockerfile
+    environment:
+      MAYA_MODEL_DIR: /models
+      MAYA_OUTPUT_DIR: /audio_cache/tmp
+      MAYA_MODEL_REVISION: ${MAYA_MODEL_REVISION:-afbf9e5}
+      MAYA_AUTO_DOWNLOAD: ${MAYA_AUTO_DOWNLOAD:-true}
+      MAYA_SYNTH_TIMEOUT: ${MAYA_SYNTH_TIMEOUT:-180}
+      TTS_VOICE: ${TTS_VOICE:-Vaidehi}
+    volumes:
+      - maya_models:/models
+      - audio_cache:/audio_cache
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "import json,urllib.request; d=json.load(urllib.request.urlopen('http://127.0.0.1:8001/health', timeout=3)); raise SystemExit(0 if d.get('status') == 'ready' else 1)"]
+      interval: 30s
+      timeout: 5s
+      retries: 20
+      start_period: 60s
+  test:
+    profiles: ["test"]
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: test
+    environment:
+      LLM_BASE_URL: ""
+      LLM_API_KEY: ""
+      LLM_MODEL: ""
+      TTS_URL: http://127.0.0.1:9
+      DEMO_MODE: "true"
+    command: ["pytest", "-q"]
+
+volumes:
+  app_data:
+  uploads:
+  audio_cache:
+  maya_models:

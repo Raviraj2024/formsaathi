@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 560" role="img" aria-labelledby="title desc">
+  <title id="title">A family getting help with a form</title>
+  <desc id="desc">An older woman and a young adult review a form together near a civic service counter.</desc>
+  <rect width="760" height="560" fill="#FFFCF5"/>
+  <rect x="60" y="72" width="640" height="412" rx="3" fill="#F5F1E5" stroke="#DCD4C4" stroke-width="4"/>
+  <path d="M60 168h640" stroke="#A34330" stroke-width="12"/>
+  <path d="M110 168V96h118v72M532 168V96h118v72" fill="none" stroke="#793326" stroke-width="10"/>
+  <path d="M326 168V86h108v82" fill="#203C52"/>
+  <circle cx="380" cy="122" r="22" fill="#F5F1E5"/>
+  <path d="M364 122h32M380 106v32" stroke="#A34330" stroke-width="6"/>
+  <rect x="425" y="245" width="220" height="145" fill="#A34330"/>
+  <rect x="438" y="260" width="194" height="114" fill="#FFFCF5"/>
+  <path d="M466 289h116M466 315h138M466 341h90" stroke="#203C52" stroke-width="8"/>
+  <circle cx="260" cy="260" r="54" fill="#9B5E46"/>
+  <path d="M205 257c10-64 102-76 119 4-33-22-81-19-119-4Z" fill="#222B30"/>
+  <path d="M198 450c5-111 27-142 68-142 49 0 79 51 83 142Z" fill="#38634B"/>
+  <path d="M231 330c23 24 51 27 75 3" fill="none" stroke="#F5F1E5" stroke-width="8"/>
+  <circle cx="390" cy="284" r="42" fill="#B97758"/>
+  <path d="M346 282c6-56 84-58 91 0-30-15-58-17-91 0Z" fill="#222B30"/>
+  <path d="M338 449c5-85 19-126 57-126 39 0 61 42 65 126Z" fill="#203C52"/>
+  <path d="M312 370l78-24 31 105-84 21Z" fill="#FFFCF5" stroke="#793326" stroke-width="5"/>
+  <path d="M334 392l51-14M341 415l51-14M348 438l39-11" stroke="#A34330" stroke-width="5"/>
+  <path d="M125 485h510" stroke="#38634B" stroke-width="14"/>
+  <path d="M102 485c2-36 20-55 42-55s37 19 40 55M592 485c4-39 22-59 43-59 23 0 39 21 42 59" fill="#38634B"/>
+</svg>

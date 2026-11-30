@@ -1,0 +1,13 @@
+.env
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+htmlcov/
+data/
+uploads/
+audio_cache/
+maya_models/
+*.log
+.DS_Store

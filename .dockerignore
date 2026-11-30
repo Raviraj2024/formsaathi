@@ -1,0 +1,11 @@
+.git
+.env
+.venv
+__pycache__
+.pytest_cache
+*.pyc
+data
+uploads
+audio_cache
+maya_models
+FormSaathi_Codex_Build_Prompt.md
