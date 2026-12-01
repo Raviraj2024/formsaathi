@@ -14,6 +14,8 @@ RUN apt-get update && apt-get install -y --no-install-recommends libgomp1 ca-cer
 COPY tts_service/requirements.txt ./requirements.txt
 RUN pip install --no-cache-dir -r requirements.txt
 COPY --from=builder /src/ROCmFPX/build/bin/llama-tts /usr/local/bin/llama-tts
+COPY --from=builder /src/ROCmFPX/build/bin/*.so* /usr/local/lib/
+RUN ldconfig
 COPY tts_service ./tts_service
 RUN addgroup --system maya && adduser --system --ingroup maya maya \
     && mkdir -p /models /audio_cache/tmp \

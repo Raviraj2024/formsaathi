@@ -11,3 +11,8 @@ audio_cache/
 maya_models/
 *.log
 .DS_Store
+
+# Local screenshots and video-rendering artifacts
+/app_image.png
+/formsaathi.mp4
+/video/

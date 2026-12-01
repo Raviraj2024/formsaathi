@@ -9,3 +9,7 @@ uploads
 audio_cache
 maya_models
 FormSaathi_Codex_Build_Prompt.md
+
+# Local screenshots and video-rendering artifacts
+app_image.png
+*.mp4
